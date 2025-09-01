@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+logs/
+media/
+app/CombinedFiles/
+.git
+.gitignore
+*.log
+hf_model

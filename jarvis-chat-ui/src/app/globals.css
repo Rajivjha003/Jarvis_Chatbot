@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------- Base ---------- */
+@layer base {
+  :root { color-scheme: dark; }
+  html, body, #__next { height: 100%; }
+
+  /* Page background & text */
+  body { @apply bg-page text-text antialiased; }
+
+  /* Subtle top vignette (lighter & GPU-friendly) */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 0, #ffffff06 0%, transparent 68%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Text selection */
+  ::selection { background: rgba(59,130,246,.35); }
+}
+
+/* ---------- Components ---------- */
+@layer components {
+  /* Primary gradient (buttons, user bubble, etc.) */
+  .bg-pri { @apply bg-gradient-to-br from-priFrom to-priTo; }
+
+  /* Consistent focus style for interactive elements */
+  .focus-ring { @apply focus:outline-none focus:ring-2 focus:ring-priTo/60; }
+
+  /* Card shadow used across the app */
+  .shadow-card { box-shadow: 0 8px 32px rgba(0,0,0,.22); }
+
+  /* Chat content max width */
+  .max-w-chat { max-width: 1100px; }
+
+  /* Icon circle buttons (e.g., Voice Mode top-right) */
+  .icon-btn {
+    display: flex; align-items: center; justify-content: center;
+    width: 40px; height: 40px; border-radius: 9999px;
+    background: rgba(15,23,42,.92); /* slate-900-ish */
+    border: 1px solid rgba(31,41,55,.7); /* gray-800-ish */
+    transition: background .15s ease, border-color .15s ease;
+  }
+  .icon-btn:hover { background: rgba(17,24,39,.92); }
+  .icon-btn:focus-visible { @apply focus-ring; }
+
+  /* Voice Mode orb */
+  .orb {
+    width: min(64vh, 64vw);
+    height: min(64vh, 64vw);
+    border-radius: 9999px;
+    background: radial-gradient(130% 130% at 35% 30%,
+                #e6f0ff 0%, #a8c9ff 36%, #5ea1ff 68%, #3b82f6 82%, #1e3a8a 100%);
+    box-shadow:
+      inset 0 0 60px rgba(255,255,255,.18),
+      0 0 140px 20px rgba(61,163,255,.25);
+    transition: transform 80ms ease;
+    will-change: transform; /* smoother scaling */
+  }
+
+  /* Alias used by LoadingCard header/footer */
+  .text-muted-foreground { @apply text-gray-400; }
+
+  /* Respect prefers-reduced-motion */
+  @media (prefers-reduced-motion: reduce) {
+    .orb { transition: none; }
+  }
+}
+
+/* ---------- Utilities ---------- */
+@layer utilities {
+  /* Hide scrollbars (for rails/panels) */
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+  /* Soft borders & surfaces shortcut */
+  .panel { @apply bg-surface border border-border rounded-2xl; }
+
+  /* Fine-tuned input placeholder */
+  .placeholder-muted::placeholder { @apply text-gray-400; }
+
+  /* Smooth scrolling */
+  .scroll-smooth { scroll-behavior: smooth; }
+
+  /* Subtle, consistent scrollbar (when not using .no-scrollbar) */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: #475569 transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar { width: 8px; height: 8px; }
+  .scrollbar-thin::-webkit-scrollbar-thumb { background: #475569; border-radius: 8px; }
+  .scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+
+  /* ---------- Loader additions ---------- */
+
+  /* Reusable shimmer animation for skeletons */
+  @keyframes shimmer {
+    0%   { background-position: 0% 0%; }
+    100% { background-position: -200% 0%; }
+  }
+
+  /* Utility: apply shimmer without inline style */
+  .animate-shimmer {
+    animation: shimmer 1.2s linear infinite;
+    background-size: 200% 100%;
+  }
+
+  /* Respect reduced motion for shimmer */
+  @media (prefers-reduced-motion: reduce) {
+    .animate-shimmer { animation: none; }
+  }
+}

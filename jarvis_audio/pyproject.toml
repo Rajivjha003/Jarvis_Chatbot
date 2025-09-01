@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jarvisx"
+version = "1.1.0"
+description = "Enterprise-grade local-first voice assistant (ASR+LLM+TTS)"
+authors = [{name = "JarvisX"}]
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+  "numpy>=1.26",
+  "sounddevice>=0.4.6",
+  "soundfile>=0.12",
+  "simpleaudio>=1.0.4",
+  "webrtcvad>=2.0.10; platform_system != 'Windows' or python_version < '3.12'",
+  "keyboard>=0.13.5",
+  "python-dotenv>=1.0.1",
+  "huggingface_hub>=0.24",
+  "faster-whisper>=1.0.3",
+  "langchain-core>=0.3.8",
+  "langchain-groq>=0.1.5",
+  "piper-tts>=1.2.0",
+  "pydantic>=2.7",
+  "pydantic-settings>=2.3",
+  "PyYAML>=6.0.1",
+  "azure-cognitiveservices-speech>=1.38.0; platform_system == 'Windows' or platform_system == 'Linux'",
+]
+
+[project.scripts]
+jarvisx = "jarvisx.cli:main"

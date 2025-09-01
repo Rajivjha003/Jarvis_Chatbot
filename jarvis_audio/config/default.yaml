@@ -1,0 +1,47 @@
+asr:
+  model: ${ASR_MODEL:distil-large-v3}
+  lang_hint: ${ASR_LANG_HINT:en,hi}
+  compute_type: auto
+  beam_size: ${ASR_BEAM:1}
+  vad_filter: ${ASR_VAD_FILTER:false}
+  min_silence_ms: ${ASR_MIN_SILENCE_MS:300}
+  no_speech_threshold: ${ASR_NO_SPEECH_THRESHOLD:0.35}
+  log_prob_threshold: ${ASR_LOG_PROB_THRESHOLD:-1.0}
+
+llm:
+  model: ${LLM_MODEL:gemma2-9b-it}
+  temperature: 0.6
+
+audio:
+  sample_rate: ${SAMPLE_RATE:16000}
+  channels: 1
+  vad_enabled: ${VAD:true}
+  vad_aggressiveness: ${VAD_LEVEL:3}
+  max_utterance_ms: ${MAX_UTTERANCE_MS:8000}
+  max_silence_ms: ${MAX_SILENCE_MS:800}
+
+voices:
+  dir: ${VOICES_DIR:./jarvisx/resources/voices}
+  piper:
+    en_voice: ${PIPER_EN_VOICE:ryan}
+    en_quality: ${PIPER_EN_QUALITY:high}
+    hi_lang_path: ${PIPER_HI_LANG_PATH:hi/hi_IN/priyamvada/medium}
+    hi_basename: ${PIPER_HI_BASENAME:hi_IN-priyamvada-medium}
+    length_scale: ${PIPER_LENGTH_SCALE:1.1}
+    noise_scale: ${PIPER_NOISE_SCALE:0.667}
+    noise_w: ${PIPER_NOISE_W:0.8}
+    sentence_silence: ${PIPER_SENTENCE_SILENCE:0.1}
+
+tts:
+  provider: ${TTS_PROVIDER:piper}
+  azure:
+    en_voice: ${TTS_IN_EN_VOICE:en-IN-NeerjaNeural}
+    hi_voice: ${TTS_HI_IN_VOICE:hi-IN-SwaraNeural}
+    rate: ${AZ_RATE:+25%}
+    pitch: ${AZ_PITCH:+0st}
+    style: ${AZ_STYLE:friendly}
+
+app:
+  max_reply_words: ${MAX_REPLY_WORDS:35}
+  history_max_turns: ${HISTORY_MAX_TURNS:5}
+  log_level: ${LOG_LEVEL:INFO}

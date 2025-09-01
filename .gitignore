@@ -1,0 +1,60 @@
+# ---------------- Python ----------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+.env.*
+.envrc
+
+# ---------------- FastAPI / Runtime ----------------
+logs/
+media/
+*.log
+app/CombinedFiles/
+jarvis_audio/CombinedFiles/
+jarvis_audio/__pycache__/
+jarvis_audio/resources/
+
+
+
+jarvis-chat-ui/CombinedFiles/
+
+# ---------------- Node / Next.js ----------------
+jarvis-chat-ui/node_modules/
+jarvis-chat-ui/.next/
+jarvis-chat-ui/.turbo/
+jarvis-chat-ui/.vercel/
+jarvis-chat-ui/.env*
+jarvis-chat-ui/coverage/
+jarvis-chat-ui/public/assets/
+
+# ---------------- System / Editor ----------------
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+jarvisx
+# ---------------- Models & large assets (do NOT commit) ----------------
+hf_model/
+app/hf_model/
+**/hf_models/
+**/models/
+**/checkpoints/
+jarvis_audio/jarvisx/resources/voices/
+**/*.onnx
+**/*.safetensors
+**/*.ckpt
+**/*.bin
+**/*.pt
+**/*.pth
+**/*.npz
+**/*.wav
+
+# Secrets
+service-account-key.json
+
+# Keep the UI loader video you added
+!jarvis-chat-ui/public/assets/loader.mp4
